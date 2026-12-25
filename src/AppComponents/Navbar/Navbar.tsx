@@ -1,6 +1,5 @@
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import AddPostBtn from "./AddPostBtn";
-import Username from "./Username";
 import { Link } from "react-router-dom";
 
 const Navbar = () => {
@@ -42,7 +41,6 @@ const Navbar = () => {
           </span>
         </Link>
         <div className="flex items-center gap-2">
-          {/* <Username /> */}
           <AddPostBtn />
           <ModeToggle />
         </div>

@@ -1,4 +1,3 @@
-import type { CommentT } from "@/lib/types";
 import type { PostT } from "@/lib/types";
 
 const PostComments = ({ mockPost }: { mockPost: PostT }) => {

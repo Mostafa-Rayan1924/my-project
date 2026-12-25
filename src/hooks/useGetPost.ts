@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import type { PostT, ResponseProps } from "@/lib/types";
+import type { ResponseProps } from "@/lib/types";
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 
 export let getPosts = async (

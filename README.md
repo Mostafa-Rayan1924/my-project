@@ -1,75 +1,65 @@
-# React + TypeScript + Vite
+# Post Feed
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small post-feed app built to practice **TanStack Query**: server state, caching, prefetching and optimistic updates, wired to a public REST API.
 
-Currently, two official plugins are available:
+Live demo: https://my-project-nine-tawny-99.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+- **Feed of posts** with pagination (5 per page) and the next page prefetched before you click it
+- **Status filters** (all / published / draft) and **search** by post text
+- **Single post page** with its full body and comments
+- **Add post** and **add comment** forms
+- **Like / unlike** a post with an optimistic update and rollback if the request fails
+- **Delete post** with a confirmation dialog
+- **Dark / light theme** toggle
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+| Area | Choice |
+| --- | --- |
+| UI | React 19 + TypeScript |
+| Build | Vite |
+| Server state | TanStack Query v5 (queries, mutations, cache invalidation, prefetch) |
+| HTTP | axios |
+| Routing | React Router v7 |
+| Styling | Tailwind CSS v4, shadcn/ui components (Base UI), lucide icons |
+| Fonts | Geist Variable |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## API
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Requests go through a single axios instance in `src/lib/api.ts`:
 
 ```
+https://react-query-practice-api.vercel.app/api
+```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+To point the app somewhere else, change `baseURL` there.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Getting started
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # http://localhost:5173
+```
+
+Other scripts:
+
+```bash
+npm run build    # type-check + production build into dist/
+npm run preview  # serve the production build locally
+npm run lint     # eslint
+```
+
+## Project layout
 
 ```
+src/
+  Pages/            route-level pages (HomePage)
+  AppComponents/    layout, navbar, filters, post/comment components
+  components/ui/    shadcn/ui primitives (button, dialog, select, toast, ...)
+  hooks/            one hook per API operation (useGetPost, useAddPost, useToggleLike, ...)
+  lib/              axios instance, shared types, utils
+```
+
+Each data operation lives in its own hook under `src/hooks/`, so components only deal with loading / error / data states.

@@ -1,4 +1,4 @@
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { ChevronRight, Loader2 } from "lucide-react";
 import OnePostInfo from "./OnePostInfo";
 import PostComments from "./PostComments";

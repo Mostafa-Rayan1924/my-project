@@ -1,5 +1,4 @@
 import { api } from "@/lib/api";
-import type { PostT } from "@/lib/types";
 import {
   useMutation,
   useQueryClient,
@@ -78,7 +77,7 @@ const useToggleLike = (
       return { previousPost, previousLikedState };
     },
 
-    onError: (e, _variables, context) => {
+    onError: (_e, _variables, context) => {
       // 4. التراجع عن التغييرات عند فشل الطلب
       if (context?.previousPost) {
         queryClient.setQueryData(["post", id], context.previousPost);
