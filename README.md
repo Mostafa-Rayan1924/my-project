@@ -7,7 +7,7 @@ Live demo: https://my-project-nine-tawny-99.vercel.app
 ## What it does
 
 - **Feed of posts** with pagination (5 per page) and the next page prefetched before you click it
-- **Status filters** (all / published / draft) and **search** by post text
+- **Status filters** (all / tracked / untracked / staged) and **search** by post text
 - **Single post page** with its full body and comments
 - **Add post** and **add comment** forms
 - **Like / unlike** a post with an optimistic update and rollback if the request fails
